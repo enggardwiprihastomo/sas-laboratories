@@ -1,0 +1,59 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* sample input standing in for the exam library, kept in the working folder */
+4          libname exam ".";
+NOTE: Libref EXAM was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_12fe3111d14b48ae917f74155ec2480f
+5          data exam.c;
+6          	input id year s1 s2 s3;
+7          	datalines;
+15         ;
+16         run;
+
+NOTE: The data set EXAM.C has 7 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+17
+18         /* TASK 3 */
+19         data task3;
+20         	set exam.c end=last;
+21         	array years(2012:2020) _TEMPORARY_ (9*0);
+22         	array ids(9) _TEMPORARY_ (9*0);
+23         	array maxim(9) _TEMPORARY_ (9*0);
+24         	array sales(*) s:;
+25         	if years(year)=0 then do;
+26         		ids(year-lbound(years)+1)=id;
+27         		years(year) = sum(of sales(*));
+28         		maxim(year-lbound(years)+1)=max(of sales(*));
+29         	end;
+30         	else do;
+31         		if years(year)<sum(of sales(*)) then do;
+32         			ids(year-lbound(years)+1)=id;
+33         			years(year) = sum(of sales(*));
+34         			maxim(year-lbound(years)+1)=max(of sales(*));
+35         		end;
+36         	end;
+37         	if last then do;
+38         		do i=lbound(years) to hbound(years);
+39         			year=i;
+40         			id=ids(i-lbound(years)+1);
+41         			sum_transaction = years(i);
+42         			max_transaction = maxim(i-lbound(years)+1);
+43         			output;
+44         		end;
+45         	end;
+46         	keep year id sum_transaction max_transaction;
+47         run;
+
+NOTE: There were 7 observations read from the data set EXAM.C.
+NOTE: The data set WORK.TASK3 has 9 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

@@ -1,0 +1,45 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* sample input standing in for the lab10 library, kept in the working folder */
+4          libname lab10 ".";
+NOTE: Libref LAB10 was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_ff784dbc152c4638a6fbee7d86c7fe53
+5          data lab10.grades;
+6          	input student code $ grade;
+7          	datalines;
+16         ;
+17         run;
+
+NOTE: The data set LAB10.GRADES has 8 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+18
+19         /* Exercise 10.5 */
+20         proc means data=lab10.grades mean maxdec=2 nway noprint;
+21         	class student code;
+22         	var grade;
+23         	output out=ex_10_5(drop=_type_ _freq_) mean=mean;
+24         run;
+NOTE: There were 8 observations read from the data set LAB10.GRADES.
+NOTE: The data set WORK.EX_10_5 has 6 observations and 3 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+25
+26         proc transpose data=ex_10_5 out=ex_10_5(drop=_name_);
+27         	by student;
+28         	id code;
+29         run;
+NOTE: The data set WORK.EX_10_5 has 3 observations and 3 variables.
+NOTE: PROCEDURE TRANSPOSE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

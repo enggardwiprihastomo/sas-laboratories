@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-19T11:01:42.815142Z",
+  "_captured_run_id": "r_339bfa7758c84b068c846b00da155790",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set LAB9.A has 3 observations and 3 variables.",
+    "NOTE: The data set LAB9.B has 3 observations and 3 variables.",
+    "NOTE: The data set LAB9.STUDENTS has 6 observations and 2 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

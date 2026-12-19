@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-19T11:01:43.556732Z",
+  "_captured_run_id": "r_249628d3a88e48179194f0655abfb207",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set LAB1.RANK has 7 observations and 1 variables.",
+    "NOTE: The data set LAB1.CB has 8 observations and 1 variables.",
+    "NOTE: There were 7 observations read from the data set LAB1.RANK.",
+    "NOTE: The data set WORK.EX_1_3 has 7 observations and 2 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
