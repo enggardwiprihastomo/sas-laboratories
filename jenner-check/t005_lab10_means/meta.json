@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_lab10_means",
+  "source_file": "lab10_Enggar.sas",
+  "source_blob_sha": "f41c715217ba489fce5591339568b53ebcacc421",
+  "source_commit": "d1f665e8d5b00bfa8731e6ccc1b1a391323fe30e",
+  "notes": "Selected exercises of lab10_Enggar.sas run unmodified; the lab library is replaced by small sample tables in autoexec.sas."
+}

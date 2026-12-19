@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_lab1_lag",
+  "source_file": "Lab1.sas",
+  "source_blob_sha": "feec0504e32d871ed97d189c7b7cbc6a91065cf8",
+  "source_commit": "d1f665e8d5b00bfa8731e6ccc1b1a391323fe30e",
+  "notes": "Selected exercises of Lab1.sas run unmodified; the lab library is replaced by small sample tables in autoexec.sas."
+}

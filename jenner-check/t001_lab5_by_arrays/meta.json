@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_lab5_by_arrays",
+  "source_file": "Lab5.sas",
+  "source_blob_sha": "e62b37dc3720ffd716ec709176ff340233bdfcc5",
+  "source_commit": "d1f665e8d5b00bfa8731e6ccc1b1a391323fe30e",
+  "notes": "Selected exercises of Lab5.sas run unmodified; the lab library is replaced by small sample tables in autoexec.sas."
+}
